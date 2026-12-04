@@ -257,6 +257,23 @@ footer p{margin:0 0 10px}
 
 @media (max-width:760px){.cabins,.cabins.three,.cabins.four,.pctl,.row,.facts,.choices.two{grid-template-columns:1fr}.form-card{padding:26px 18px}.flutes{width:72px}.countdown{gap:12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* NEW BAR TAB PERK */
+.perk-spot{position:relative;overflow:hidden;background:var(--burgundy);color:#fff;text-align:center;padding:36px 24px 30px;margin:0 0 34px;border:2px solid var(--gold);box-shadow:0 18px 44px rgba(97,18,40,.35)}
+.perk-spot .tag-new{display:inline-block;background:var(--gold);color:var(--black);font-size:.8rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:9px 18px;margin:0 0 16px}
+.perk-spot h3{font-style:italic;font-weight:800;font-size:clamp(1.9rem,6.5vw,2.8rem);color:#fff;margin:0 0 12px}
+.perk-spot h3 span{color:var(--gold)}
+.perk-spot .lead{font-size:1.1rem;color:var(--body-light);max-width:30em;margin:0 auto 22px}
+.perk-spot .math{display:flex;align-items:center;justify-content:center;gap:10px 14px;flex-wrap:wrap;margin:0 0 20px}
+.perk-spot .m{border:1.5px solid rgba(255,255,255,.35);padding:14px 18px;min-width:140px}
+.perk-spot .m b{display:block;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:800;font-size:2.2rem;color:var(--gold);line-height:1}
+.perk-spot .m span{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--body-light)}
+.perk-spot .plus{font-family:"Caveat",cursive;font-size:2.4rem;color:var(--pink);line-height:1}
+.perk-spot .total{font-family:"Caveat",cursive;font-size:clamp(1.8rem,6vw,2.4rem);color:var(--pink);margin:0 0 6px}
+.perk-spot .fine{font-size:.85rem;color:var(--body-light);margin:0}
+@media (prefers-reduced-motion:no-preference){
+  .perk-spot .tag-new{animation:flash 1.1s ease-in-out infinite}
+  @keyframes flash{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.08)}}
+}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -391,6 +408,18 @@ src="https://www.facebook.com/tr?id=1165242935952258&ev=PageView&noscript=1"
 
     <h3 class="sub-h">Two in a cabin</h3>
     <p class="intro" style="margin-bottom:16px">Balcony cabins at the group rate.</p>
+    <div class="perk-spot stripes">
+      <span class="tag-new">🔥 Just Added</span>
+      <h3>Your bar tab just got a <span>glow-up.</span></h3>
+      <p class="lead">Book a Sea Terrace or Central Sea Terrace cabin with the group, and each of you gets an extra $125 in bar tab, stacked on top of the $100 already waiting in your cabin. Cheers to that. 🥂</p>
+      <div class="math">
+        <div class="m"><b>$100</b><span>Per cabin</span></div>
+        <div class="plus">+</div>
+        <div class="m"><b>$125</b><span>Per traveler</span></div>
+      </div>
+      <p class="total">That's $350 in bar tab for two!</p>
+      <p class="fine">For group-rate Sea Terrace and Central Sea Terrace cabins, based on double occupancy. Solo cabins are not included. Bar tab is applied onboard and subject to Virgin Voyages' terms.</p>
+    </div>
     <div class="cabins">
       <div class="cabin">
         <div class="ph" role="group" aria-label="Photos of The Sea Terrace"><img class="on" src="gfg-ny28-sea-terrace-balcony.jpg" alt="A Sea Terrace balcony with two chairs and a red hammock overlooking the ocean" loading="lazy" decoding="async"><img data-src="gfg-ny28-sea-terrace-bedroom.jpg" alt="A Sea Terrace cabin with a large bed and a balcony door" decoding="async"><img data-src="gfg-ny28-sea-terrace-bathroom.jpg" alt="A cabin bathroom with a vanity and a shower" decoding="async"><div class="dots"></div></div>
@@ -403,6 +432,7 @@ src="https://www.facebook.com/tr?id=1165242935952258&ev=PageView&noscript=1"
           <div><dt>Total per cabin</dt><dd>$4,900</dd></div>
           <div><dt>Total cabin deposit</dt><dd>$925</dd></div>
           <div><dt>Per-person share</dt><dd>$462.50</dd></div>
+          <div><dt>Due</dt><dd>Within 24 hours of receiving your payment link</dd></div>
         </dl>
         <p class="dep-note">Both travelers' deposit shares must be paid within 24 hours of receiving the payment link. The full cabin deposit is required to secure the reservation. Paying only one person's share does not secure the cabin.</p>
         <button type="button" class="btn btn-sm pick" data-cabin="Sea Terrace balcony" data-sailors="2">Book this cabin</button>
@@ -418,6 +448,7 @@ src="https://www.facebook.com/tr?id=1165242935952258&ev=PageView&noscript=1"
           <div><dt>Total per cabin</dt><dd>$5,040</dd></div>
           <div><dt>Total cabin deposit</dt><dd>$950</dd></div>
           <div><dt>Per-person share</dt><dd>$475</dd></div>
+          <div><dt>Due</dt><dd>Within 24 hours of receiving your payment link</dd></div>
         </dl>
         <p class="dep-note">Both travelers' deposit shares must be paid within 24 hours of receiving the payment link. The full cabin deposit is required to secure the reservation. Paying only one person's share does not secure the cabin.</p>
         <button type="button" class="btn btn-sm pick" data-cabin="Central Sea Terrace balcony" data-sailors="2">Book this cabin</button>
@@ -485,7 +516,7 @@ src="https://www.facebook.com/tr?id=1165242935952258&ev=PageView&noscript=1"
     <div class="star-rule"><svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-9 Q1.2,-1.2 9,0 Q1.2,1.2 0,9 Q-1.2,1.2 -9,0 Q-1.2,-1.2 0,-9Z" fill="currentColor"/></svg></div>
     <h2>What's included with the group</h2>
     <p class="intro">The extras that come with the group rate. Cabins booked individually don't automatically receive them.</p>
-    <div class="perk"><span class="n">1</span><div><h3>$100 Bar Tab</h3><p>Every group balcony cabin gets a $100 bar tab to use onboard.</p><span class="tg">Group-rate balcony cabins</span></div></div>
+    <div class="perk"><span class="n">1</span><div><h3>$350 Bar Tab</h3><p>Every group balcony cabin gets a $100 bar tab, plus $125 per traveler. That's $350 for two, based on double occupancy, to use onboard.</p><span class="tg">Group-rate balcony cabins</span></div></div>
     <div class="perk"><span class="n">2</span><div><h3>Wi-Fi</h3><p>Classic Wi-Fi for one device per person, included with the group rate.</p><span class="tg">Group-rate cabins</span></div></div>
     <div class="perk"><span class="n">3</span><div><h3>Dinner with the group</h3><p>Traveling on your own or with a friend, there's always a seat at the group table if you want one.</p><span class="tg">Everyone traveling with the group</span></div></div>
 
