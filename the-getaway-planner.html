@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Grown Folks Getaway Planner | Hosted by Elite Tripps™</title>
+<title>Grown Folks Getaway Planner | Hosted by Elite Tripps</title>
 <meta name="description" content="Cruise together. Vacation your way. Add your getaway costs and see what to set aside, at a pace that works for you, then print or save your plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -199,7 +199,7 @@ footer p{margin:0 0 8px}
 <header class="hero">
   <div class="wrap">
     <h1>Grown Folks Getaway Planner</h1>
-    <p class="brand">Hosted by Elite Tripps™</p>
+    <p class="brand">Hosted by Elite Tripps®</p>
     <p class="tag">Cruise together. Vacation your way.</p>
     <p class="lede">Good trips start with a comfortable plan. Add your getaway costs and see what to set aside, at a pace that works for you.</p>
   </div>
@@ -272,7 +272,7 @@ footer p{margin:0 0 8px}
   <!-- 4: results -->
   <section class="screen" id="s4" hidden>
     <h2 tabindex="-1">Your getaway. Your savings plan.</h2>
-    <div class="printonly"><p class="pk">Hosted by Elite Tripps™</p><h1>Grown Folks Getaway Planner</h1><p id="printDest" style="margin:0 0 12pt"></p></div>
+    <div class="printonly"><p class="pk">Hosted by Elite Tripps®</p><h1>Grown Folks Getaway Planner</h1><p id="printDest" style="margin:0 0 12pt"></p></div>
     <div id="resHead" aria-live="polite"></div>
     <div id="resBody"></div>
 
@@ -304,13 +304,13 @@ footer p{margin:0 0 8px}
     <div id="planBox" hidden></div>
     <p class="disc">The Grown Folks Getaway Planner is a guide based on the numbers you enter. Suggested savings amounts are not scheduled payments or a provider-approved payment plan. It isn't financial advice, and travel prices can change.</p>
     <div class="nav noprint"><button type="button" class="btn btn-ghost" id="again">Change my numbers</button></div>
-    <p class="printonly pfoot">Grown Folks Getaway Planner · Hosted by Elite Tripps™ · www.elitetripps.com. A guide based on your numbers. Suggested savings amounts are not scheduled payments or a provider-approved payment plan. Travel prices can change.</p>
+    <p class="printonly pfoot">Grown Folks Getaway Planner · Hosted by Elite Tripps · www.elitetripps.com. A guide based on your numbers. Suggested savings amounts are not scheduled payments or a provider-approved payment plan. Travel prices can change.</p>
   </section>
 </main>
 
 <footer>
-  <p><a href="https://www.facebook.com/EliteTripps" target="_blank" rel="noopener">Follow Elite Tripps™ on Facebook</a></p>
-  <p>Grown Folks Getaway Planner · Hosted by Elite Tripps™</p>
+  <p><a href="https://www.facebook.com/EliteTripps" target="_blank" rel="noopener">Follow Elite Tripps on Facebook</a></p>
+  <p>Grown Folks Getaway Planner · Hosted by Elite Tripps</p>
 </footer>
 
 <script>
@@ -607,7 +607,7 @@ footer p{margin:0 0 8px}
     if(!okN){ $('#gName').focus(); return; } if(!okE){ $('#gEmail').focus(); return; }
     const c = window._plan, btn = $('#gateForm button'); btn.disabled = true; btn.textContent = 'One moment...';
     const data = new FormData();
-    data.set('_subject', 'New Grown Folks Getaway Planner lead | Hosted by Elite Tripps™');
+    data.set('_subject', 'New Grown Folks Getaway Planner lead | Hosted by Elite Tripps');
     data.set('_replyto', email); data.set('Name', name); data.set('Email', email);
     if($('#dest')) data.set('Destination', val('dest').trim() || 'Not shared');
     data.set('Trip Cost', String(c.trip)); data.set('Extras Total', String(c.extrasEarly + c.extrasLate)); data.set('Total Getaway Cost', String(c.total));
