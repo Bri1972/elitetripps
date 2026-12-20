@@ -48,13 +48,14 @@ a{color:var(--gold)}
 
 /* HERO */
 .hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--teal);color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
-.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease}
+.slides img{position:absolute;top:0;left:0;width:100%;height:100vh;height:100svh;max-height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease}
 .slides img.on{opacity:1}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,46,48,.55) 0%,rgba(0,46,48,0) 14%,rgba(0,46,48,.15) 26%,rgba(0,46,48,.86) 40%,var(--teal) 58%),repeating-linear-gradient(-45deg,transparent,transparent 40px,rgba(255,255,255,.025) 40px,rgba(255,255,255,.025) 80px)}
 .hero .brand{position:absolute;top:calc(22px + env(safe-area-inset-top,0px));left:22px;right:22px}
-.hero-in{position:relative;padding:0 22px 26px}
+.hero-in{position:relative;padding:min(40vh,360px) 22px 26px;padding-top:min(40svh,360px)}
 .hero h1{margin:0;font-size:clamp(36px,10vw,48px);line-height:1.02;letter-spacing:-.015em}
 .hero .script{margin:10px 0 0;font-size:27px;line-height:1.15}
+.hero .lede{margin:14px 0 0;font-size:17px;line-height:1.55;color:rgba(255,255,255,.92);text-shadow:0 1px 3px rgba(0,30,32,.55)}
 .rule{display:flex;align-items:center;gap:12px;color:var(--gold);margin:22px 0 4px}
 .rule::before,.rule::after{content:"";flex:1;height:1px;background:currentColor;opacity:.5}
 .rule span{font-size:11.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#fff}
@@ -66,7 +67,7 @@ a{color:var(--gold)}
 .choice .serif{display:block;font-size:clamp(28px,8.5vw,36px);line-height:1.05}
 .choice:nth-child(even) .serif{color:var(--gold)}
 .choice small{display:block;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--turq)}
-.choice:nth-child(1){animation-delay:.15s}.choice:nth-child(2){animation-delay:.27s}.choice:nth-child(3){animation-delay:.39s}.choice:nth-child(4){animation-delay:.51s}
+.choice:nth-child(1){animation-delay:.15s}.choice:nth-child(2){animation-delay:.27s}.choice:nth-child(3){animation-delay:.39s}.choice:nth-child(4){animation-delay:.51s}.choice:nth-child(5){animation-delay:.63s}
 
 /* FORM */
 .reg{margin-top:22px;display:flex;flex-direction:column;gap:18px}
@@ -149,7 +150,9 @@ a{color:var(--gold)}
 .confirm{margin:20px 0 0;padding:16px 0;border-top:1px solid rgba(247,212,128,.5);border-bottom:1px solid rgba(247,212,128,.5);font-size:15.5px;color:#fff}
 .mini{display:flex;flex-direction:column;gap:14px;margin-top:16px}
 
-footer{padding:24px 22px calc(36px + env(safe-area-inset-bottom,0px));background:var(--ink);font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.76)}
+footer{padding:24px 22px calc(36px + env(safe-area-inset-bottom,0px));background:var(--ink);font-size:12px;line-height:1.7;font-style:italic;color:rgba(255,255,255,.82)}
+footer a{font-style:normal}
+@media (max-width:600px){footer{font-size:11px}}
 .privacy{padding:40px 22px;background:var(--cream);color:var(--body);font-size:15px}
 .privacy h2{margin:0 0 12px;font-size:28px;color:var(--teal)}
 .privacy p{margin:0 0 12px}
@@ -172,21 +175,22 @@ footer{padding:24px 22px calc(36px + env(safe-area-inset-bottom,0px));background
 <svg class="star" viewBox="-10 -10 20 20" width="24" height="24" style="right:24px;top:84px" aria-hidden="true"><path class="tw" d="M0,-9 Q1.2,-1.2 9,0 Q1.2,1.2 0,9 Q-1.2,1.2 -9,0 Q-1.2,-1.2 0,-9Z"/></svg>
 <div class="brand">Tripps2Pro · by Elite Tripps®</div>
 <div class="hero-in">
-<h1 class="serif">Everyone already asks you where to go.</h1>
+<h1 class="serif">You asked, so let's talk. 💛</h1>
+<p class="lede">You said yes to learning more about becoming a travel business owner or promoting your group trips in GTOAB. Pick what you're curious about, and I'll show you that part first.</p>
 
 <div id="chooser">
-<p class="script">So what would doing it for real look like?</p>
 <div class="rule"><span>Pick what you're curious about</span></div>
 <div class="choices" role="group" aria-label="Business pathways">
-<button type="button" class="choice inL" data-path="travel"><span class="serif">Travel advisor</span><small>InteleTravel · book trips, earn commissions</small></button>
-<button type="button" class="choice inR" data-path="mlm"><span class="serif">Network marketing</span><small>PlanNet Marketing · a separate company</small></button>
-<button type="button" class="choice inL" data-path="both"><span class="serif">Both businesses</span><small>See how they work side by side</small></button>
+<button type="button" class="choice inL" data-path="travel"><span class="serif">The travel side</span><small>What it looks like to plan and book trips for others</small></button>
+<button type="button" class="choice inR" data-path="mlm"><span class="serif">The business side</span><small>How it's built, and what it takes</small></button>
+<button type="button" class="choice inL" data-path="both"><span class="serif">Both</span><small>See how they work side by side</small></button>
 <button type="button" class="choice inR" data-path="exploring"><span class="serif">Just looking</span><small>No decision needed</small></button>
+<button type="button" class="choice inL" data-path="promo"><span class="serif">Promoting my group trips</span><small>How to get more eyes on the trips you're already planning</small></button>
 </div>
 </div>
 
 <form id="reg" class="reg rise" novalidate hidden>
-<div class="picked"><span><span class="lbl" style="font-size:11px;color:var(--turq)">Your pathway</span><span class="serif" id="pickedLabel">Travel advisor</span></span><button type="button" class="linkbtn" id="changePick">Change</button></div>
+<div class="picked"><span><span class="lbl" style="font-size:11px;color:var(--turq)">Your pathway</span><span class="serif" id="pickedLabel">The travel side</span></span><button type="button" class="linkbtn" id="changePick">Change</button></div>
 <label class="field">First name<input id="fName" name="First name" type="text" autocomplete="given-name" maxlength="50" required><span class="err" id="fNameErr" role="alert"></span></label>
 <label class="field">Email<input id="fEmail" name="Email" type="email" autocomplete="email" inputmode="email" maxlength="120" required><span class="err" id="fEmailErr" role="alert"></span></label>
 <label class="consent"><input id="fConsent" type="checkbox"><span id="consentText">Optional: Sabrina may email me about these opportunities. I can stop anytime.</span></label>
@@ -202,8 +206,7 @@ footer{padding:24px 22px calc(36px + env(safe-area-inset-bottom,0px));background
 <div class="founder-img"><img src="t2p-sabrina.jpg" alt="Sabrina Nichols Johnson" loading="lazy"><div class="founder-cap"><div class="lbl" style="color:var(--gold)">Your guide</div><div class="serif">Sabrina Nichols Johnson</div></div></div>
 <div class="cream" style="padding:34px 22px 46px">
 <div class="star-rule" aria-hidden="true"><svg width="20" height="20" viewBox="-10 -10 20 20"><path d="M0,-9 Q1.2,-1.2 9,0 Q1.2,1.2 0,9 Q-1.2,1.2 -9,0 Q-1.2,-1.2 0,-9Z" fill="#C9A13F"/></svg></div>
-<p style="margin:0">Retired mathematics teacher, U.S. Navy veteran and former flight attendant. Independent travel advisor affiliated with InteleTravel, and founder of Elite Tripps®.</p>
-<p style="margin:16px 0 0;color:var(--muted)">She made this guide for members of Girls Trips on a Budget who asked about the business side of travel.</p>
+<p style="margin:0">Hello, I'm Sabrina! I'm one of the moderators and an approved travel agent in Girls Trips on a Budget. I've been planning trips since 2007. Before that, I was a math teacher and a flight attendant. I'm the founder of Elite Tripps®, because I believe every trip should be planned and purposeful. You said yes to learning more about becoming a travel business owner or promoting your group trips, so I made this to show you.</p>
 </div>
 </section>
 
@@ -283,6 +286,16 @@ footer{padding:24px 22px calc(36px + env(safe-area-inset-bottom,0px));background
 <div class="cta"><button type="button" class="btn" data-next>See my next steps</button><p>Sabrina may earn compensation if you enroll.</p></div>
 </section>
 
+<!-- PATHWAY: PROMOTING GROUP TRIPS -->
+<section id="s-promo" data-screen hidden>
+<div class="p-hero"><img class="drift" src="t2p-friends.jpg" alt="Four friends toasting on a cruise deck at sunset" style="object-position:50% 20%"><div class="shade"></div>
+<div class="p-top"><span class="brand">Tripps2Pro</span><button type="button" class="linkbtn" data-change>Change path</button></div>
+<div class="p-cap"><div class="lbl" style="color:var(--turq)">Your pathway · Group trips</div><h1 class="serif" tabindex="-1">Promoting my group trips</h1><p class="script">More eyes on the trips you're already planning.</p></div></div>
+<div class="cream lt pad"><p class="intro">You're already doing the planning. This part is about getting your trips in front of the right people.</p>
+<p class="closing" style="margin-top:0">Tap below and I'll reach out to talk through your trips with you.</p></div>
+<div class="cta"><button type="button" class="btn" data-next>See my next steps</button></div>
+</section>
+
 <!-- NEXT STEPS -->
 <section id="s-next" data-screen hidden>
 <div class="next-hero stripes">
@@ -322,7 +335,7 @@ footer{padding:24px 22px calc(36px + env(safe-area-inset-bottom,0px));background
 </section>
 
 <footer>
-Tripps2Pro is an independent educational resource operated by Elite Tripps®. Sabrina Nichols Johnson is an independent travel advisor affiliated with InteleTravel and an independent representative of PlanNet Marketing, and may earn compensation if you enroll. This site is not operated by either company. <a href="#privacy" data-privacy>Privacy notice</a>
+Tripps2Pro is an independent educational resource operated by Elite Tripps®. Sabrina Nichols Johnson is an independent travel advisor affiliated with InteleTravel and an independent representative of PlanNet Marketing, and may earn compensation if you enroll. This site is not operated by either company. <a href="https://www.elitetripps.com/tripps2pro.html#privacy" data-privacy>Privacy notice</a>
 </footer>
 </main>
 
@@ -331,7 +344,8 @@ Tripps2Pro is an independent educational resource operated by Elite Tripps®. Sa
   var ENDPOINT = 'https://formspree.io/f/moewkedq';
   var CONSENT_TEXT = 'Optional: Sabrina may email me about these opportunities. I can stop anytime.';
   var CONSENT_VERSION = 'v1 (2026-12)';
-  var LABELS = {travel:'Travel advisor', mlm:'Network marketing', both:'Both businesses', exploring:'Just looking'};
+  var LABELS = {travel:'Travel advisor', mlm:'Network marketing', both:'Both businesses', exploring:'Just looking', promo:'Promoting group trips'};
+  var DISPLAY = {travel:'The travel side', mlm:'The business side', both:'Both', exploring:'Just looking', promo:'Promoting my group trips'};
   var OFFICIAL = {
     travel:{href:'https://www2.inteletravel.com/advisor-benefits', tag:"Straight from InteleTravel's own pages"},
     mlm:{href:'https://www.plannetmarketing.com/en-us/Your-Business/Compensation-Plan', tag:"PlanNet's compensation plan and income disclosure"},
@@ -372,7 +386,7 @@ Tripps2Pro is an independent educational resource operated by Elite Tripps®. Sa
     b.addEventListener('click', function(){
       var p = b.getAttribute('data-path'); current = p;
       if (state.registered) { openPath(p); return; }
-      $('pickedLabel').textContent = LABELS[p];
+      $('pickedLabel').textContent = DISPLAY[p];
       $('chooser').hidden = true; $('reg').hidden = false;
       $('fName').focus();
     });
@@ -421,9 +435,10 @@ Tripps2Pro is an independent educational resource operated by Elite Tripps®. Sa
 
   // Next steps
   function goNext(){
-    var o = OFFICIAL[current] || OFFICIAL.travel;
-    $('officialLink').href = o.href; $('officialTag').textContent = o.tag;
-    $('nextKicker').textContent = 'Next steps · ' + (LABELS[current] || '');
+    var promo = (current === 'promo');
+    $('officialLink').hidden = promo; $('enrollLink').hidden = promo;
+    if (!promo) { var o = OFFICIAL[current] || OFFICIAL.travel; $('officialLink').href = o.href; $('officialTag').textContent = o.tag; }
+    $('nextKicker').textContent = 'Next steps · ' + (DISPLAY[current] || '');
     $('mlmNote').hidden = !(current === 'mlm' || current === 'both');
     $('askOk').hidden = true; $('laterOk').hidden = true; $('askStatus').hidden = true; $('askForm').hidden = true;
     show('s-next');
