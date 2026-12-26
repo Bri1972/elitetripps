@@ -632,6 +632,12 @@ src="https://www.facebook.com/tr?id=1165242935952258&ev=PageView&noscript=1"
           </select>
           <span class="err">Please choose what you need help with.</span>
         </div>
+        <div class="field">
+          <label class="q" for="iqQuestion">What's your question? <span class="req" id="iqQReq" hidden>*</span></label>
+          <span class="hint" id="iqQHint">Optional, but it helps me get you the right answer the first time.</span>
+          <textarea id="iqQuestion" maxlength="2000"></textarea>
+          <span class="err">Please type your question so I know how to help.</span>
+        </div>
         <div class="field" data-required="true">
           <label class="choice consent"><input type="checkbox" name="Consent" value="Yes">I agree that Elite Tripps may contact me about this inquiry by email, text, or phone. Message and data rates may apply. My information is used only to answer my inquiry.</label>
           <span class="err">Please check the box so I can reach out.</span>
@@ -1180,7 +1186,13 @@ src="https://www.facebook.com/tr?id=1165242935952258&ev=PageView&noscript=1"
   const inq = $('#inquiryForm');
   if(inq){
     let sending = false;
+    const iqQ = $('#iqQuestion'), iqOther = () => $('#iqTopic').value === 'Other question';
+    $('#iqTopic').addEventListener('change', () => {
+      $('#iqQReq').hidden = !iqOther(); $('#iqQHint').hidden = iqOther();
+      if(!iqOther()) iqQ.closest('.field').classList.remove('invalid');
+    });
     const iqOk = f => {
+      if(f.contains(iqQ)) return !iqOther() || !!iqQ.value.trim();
       const i = f.querySelector('input,select'); if(!i) return true;
       if(i.type === 'checkbox') return i.checked;
       const v = i.value.trim(); if(!v) return false;
@@ -1197,7 +1209,7 @@ src="https://www.facebook.com/tr?id=1165242935952258&ev=PageView&noscript=1"
       $$('.field', inq).forEach(f => { const ok = iqOk(f); f.classList.toggle('invalid', !ok); if(!ok && !first) first = f; });
       if(first){
         first.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
-        const i = first.querySelector('input,select'); if(i) setTimeout(() => i.focus({preventScroll:true}), 300);
+        const i = first.querySelector('input,select,textarea'); if(i) setTimeout(() => i.focus({preventScroll:true}), 300);
         return;
       }
       sending = true;
@@ -1206,7 +1218,8 @@ src="https://www.facebook.com/tr?id=1165242935952258&ev=PageView&noscript=1"
       $('#inqError').classList.remove('active');
       const topic = $('#iqTopic').value;
       const data = new FormData(inq);
-      data.set('Notes', 'INQUIRY (not a booking request): ' + topic);
+      const question = iqQ.value.trim();
+      data.set('Notes', 'INQUIRY (not a booking request): ' + topic + (question ? '\n\nQuestion: ' + question : ''));
       data.set('_subject', 'Inquiry: ' + topic + ' | Grown Folks Getaway New Year\'s 2028');
       data.set('_replyto', $('#iqEmail').value);
       try{
