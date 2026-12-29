@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where Should We Go Next? | Grown Folks Getaways</title>
+<meta name="description" content="Tell me where you’ve been dreaming of going, what you want to experience and how you like to vacation.">
+<link rel="canonical" href="https://www.elitetripps.com/where-should-we-go-next">
+<meta property="og:title" content="Where Should We Go Next? | Grown Folks Getaways">
+<meta property="og:description" content="Tell me where you’ve been dreaming of going, what you want to experience and how you like to vacation.">
+<meta property="og:image" content="https://www.elitetripps.com/getaway-next-oldtown.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="getaway-form.css">
+<link rel="stylesheet" href="elite-tripps-brand.css">
+</head>
+<body>
+<header class="et-top"><div class="et-top__in">
+  <a href="./" aria-label="Elite Tripps home"><img src="elite-tripps-logo.png" alt="Elite Tripps" width="900" height="364"></a>
+  <nav aria-label="Main"><a href="./">Home</a><a href="getaways">Getaways</a></nav>
+</div></header>
+<main id="getaway"><noscript><p style="padding:40px 22px">Please turn on JavaScript to use this form, or email SabrinaNicholsJohnson@gmail.com.</p></noscript></main>
+<footer>
+  <a class="follow" href="https://www.facebook.com/EliteTripps" target="_blank" rel="noopener">Follow Elite Tripps on Facebook</a>
+  <p>Grown Folks Getaways · Hosted by Elite Tripps<br>This form collects ideas. It does not book a trip or hold a spot.</p>
+</footer>
+<script>
+window.GETAWAY_FORM = {
+  formId: "moewrzlw",
+  getaway: "Where Should We Go Next?",
+  emailSubject: "Where Should We Go Next? | Grown Folks Getaways",
+
+  title: "Where Should We Go *Next?*",
+  tagline: "Travel together. Vacation your way.",
+  lede: ["I’m expanding our getaways, and I want you to help me decide where we’re going next. Tell me where you’ve been dreaming of going, what you want to experience and how you like to vacation.", "Nothing is booked. There’s nothing to pay. I’m just listening."],
+  heroButton: "Tell me where to go next",
+  photos: [
+    ["getaway-next-oldtown.jpg", "Six travelers, men and women, laughing together on an old cobblestone street"],
+    ["getaway-next-canyon.jpg", "Travelers looking out over a canyon"],
+    ["getaway-next-couple.jpg", "A couple relaxing together by the water"]
+  ],
+  formTitle: "What’s on your travel *bucket* list?",
+  formIntro: "Three short steps. Nothing here books a trip or asks for payment.",
+
+  phoneOptional: true,
+  stepTwoTitle: "Your kind of getaway",
+  stepTwo: [
+    { name: "Getaway Type", ask: "What kind of getaway would you want?", hint: "Choose all that apply.", required: true, pick: "many", options: [["Cruise", "Cruise"], ["Resort", "All-inclusive resort"], ["International land trip", "International land trip"], ["U.S. getaway", "Getaway here in the U.S."], ["Open to anything", "I’m open to anything"]] },
+    { name: "Dream Destination", ask: "Where have you been dreaming of going?", hint: "Name up to three places.", required: true, pick: "box", error: "Tell me at least one place." },
+    { name: "Must-Do Experiences", ask: "What do you want most from the trip?", hint: "Choose all that apply.", required: true, pick: "many", options: ["Beach and relaxing", "Food and wine", "History and culture", "Nature and scenery", "Music and nightlife", "Shopping", "Outdoor adventure"] },
+    { name: "Travel Pace", ask: "What’s your pace on a land trip?", required: true, pick: "one", showIf: ["Getaway Type", "International land trip", "U.S. getaway"], options: [["Easy", "Easy. Plenty of time to rest."], ["Balanced", "A little of both"], ["Full days", "Full days. I want to see it all."]] },
+    { name: "Trip Length", ask: "How long would you want to be gone?", required: true, pick: "one", options: ["A long weekend", "About a week", "8 to 10 days", "11 days or more"] },
+    { name: "Travel Season", ask: "When do you like to travel?", hint: "Choose all that apply.", required: true, pick: "many", options: ["Winter", "Spring", "Summer", "Fall", "Around the holidays", ["Flexible", "I’m flexible"]] },
+    { name: "Traveling With", ask: "Who’s traveling with you?", required: true, pick: "one", options: [["Solo", "Just me"], ["Spouse or partner", "My spouse or partner"], ["Friend", "A friend"], ["Family member", "A family member"], ["Group of friends", "A group of friends"]] },
+    { name: "Room Preference", ask: "What room setup would you want?", required: true, pick: "one", showIf: ["Traveling With", "Solo"], options: [["Own room", "My own room or cabin, just for me"], ["Open to sharing", "I’d consider sharing with another traveler"], ["Not sure", "Not sure yet"]], after: "Traveling solo doesn’t mean you have to share your space. You can enjoy the group and still have your own room or cabin. Roommate matching is optional, and I’ll explain any difference in price before you decide." },
+    { name: "Room Preference", ask: "What room setup would you want?", required: true, pick: "one", showIf: ["Traveling With", "Friend", "Family member", "Group of friends"], options: [["Own room", "My own room or cabin"], ["Sharing with my group", "Sharing with the people I’m traveling with"], ["Not sure", "Not sure yet"]] }
+  ],
+  stepThree: [
+    { name: "Comfortable Budget", ask: "What would feel comfortable to spend per person, before flights?", hint: "Optional. Helps me look at the right trips.", pick: "list", options: ["Under $1,500", "$1,500 to $2,500", "$2,500 to $4,000", "Over $4,000", "Not sure yet"] },
+    { name: "What Would Help", ask: "What would help you say yes?", hint: "Choose all that apply. Be honest… this tells me how to help you.", required: true, pick: "many", error: "Please choose at least one, or tell me in your own words.",
+      options: [["Payment plans", "More info on payment plans"], ["Budget help", "Help planning my budget"], ["Someone to travel with", "Someone to travel with"], ["What's included", "Knowing what’s all included"], ["Travel insurance", "Travel insurance info"]],
+      other: { name: "What Else Would Help", ask: "Anything else that would help?", hint: "Optional. Tell me in your own words." } },
+    { name: "Notes", ask: "Anything else you want me to know?", hint: "Optional. Questions, must-haves, mobility needs, anything.", pick: "box" }
+  ],
+  consent: "I understand I’m sharing ideas, not booking a trip. No destination, date or price is set.",
+  contact: { required: false, ask: "Want to hear about future getaways?",
+    text: "Yes, Sabrina with Elite Tripps can email, text or call me, whichever I chose, about new Grown Folks Getaways. That means trip announcements, interest lists and when booking opens.",
+    note: "Optional. You can send your ideas without checking this, and you can tell me to stop anytime. Texts may carry your carrier’s message and data rates." },
+  button: "Send my ideas",
+
+  thanks: { title: "Thanks for *weighing* in!", text: ["Your input helps me plan getaways the grown folks want to experience. I can’t wait to see where we end up next."] },
+
+  share: { ask: "Who would you bring? Send them this page so they can weigh in too.", title: "Who are you *bringing*?", text: ["Your best travel buddy. Your partner. The friend who’s always saying “we need a trip.” Send them this page so they can weigh in too."],
+    message: "Where should the grown folks go next? Help Elite Tripps plan our future getaways. Share your travel bucket list!", emailSubject: "Where should we go next?" }
+};
+</script>
+<script src="getaway-form.js"></script>
+</body>
+</html>

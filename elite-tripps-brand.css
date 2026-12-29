@@ -1,0 +1,25 @@
+/* ELITE TRIPPS BRAND SHEET. Shared by every page. Change a brand color here once.
+   Red is for buttons only. Gold is for one italic keyword per headline only. */
+@font-face{font-family:Switzer;font-weight:400;font-display:swap;src:url(fonts/switzer-400.woff2) format("woff2")}
+@font-face{font-family:Switzer;font-weight:500;font-display:swap;src:url(fonts/switzer-500.woff2) format("woff2")}
+@font-face{font-family:Switzer;font-weight:600;font-display:swap;src:url(fonts/switzer-600.woff2) format("woff2")}
+@font-face{font-family:Switzer;font-weight:700;font-display:swap;src:url(fonts/switzer-700.woff2) format("woff2")}
+:root{
+  --et-ivory:#F4F1EA; --et-navy:#14213B; --et-bluegrey:#5E7488; --et-gold:#B07D2B; --et-red:#D90429;
+  /* Sunset strip: Cover Navy, deep rust, Sunset Amber, Sunset Gold, Warm Ivory */
+  --et-sunset:linear-gradient(90deg,#14213B 0%,#7A3B1E 35%,#E07B2A 62%,#E9B44C 85%,#F4F1EA 100%);
+  --et-head:Fraunces,Georgia,serif; --et-text:Switzer,"Helvetica Neue",Arial,sans-serif;
+}
+body{background:var(--et-ivory);color:var(--et-navy);font-family:var(--et-text)}
+body::before{content:"";display:block;height:10px;background:var(--et-sunset)}
+h1,h2,h3,h4{font-family:var(--et-head);font-style:normal;letter-spacing:0;text-transform:none}
+.key{font-family:var(--et-head);font-style:italic;color:var(--et-gold)}
+.et-top{position:sticky;top:0;z-index:60;background:var(--et-ivory);border-bottom:1px solid var(--et-bluegrey);font-family:var(--et-text)}
+.et-top__in{max-width:1160px;margin-inline:auto;padding:10px clamp(20px,5vw,48px);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.et-top img{display:block;width:clamp(132px,16vw,180px);height:auto}
+.et-top nav{display:flex;gap:clamp(14px,3vw,34px)}
+.et-top nav a{color:var(--et-navy);text-decoration:none;font-size:18px;font-weight:500;padding:10px 0;border-bottom:2px solid transparent}
+.et-top nav a:hover,.et-top nav [aria-current]{border-color:var(--et-bluegrey)}
+html{scroll-padding-top:100px!important}
+@media print{body::before,.et-top{display:none!important}}
+@media(max-width:360px){.et-top__in{padding-inline:12px;gap:10px}.et-top img{width:124px}.et-top nav{gap:12px}.et-top nav a{font-size:16px}}

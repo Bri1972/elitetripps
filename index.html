@@ -8,17 +8,19 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&display=swap" rel="stylesheet">
 
   <style>
     :root, [data-theme="light"] {
-      --color-bg: #f9f6f0;
-      --color-surface: #fdfaf5;
-      --color-surface-2: #fff8ee;
-      --color-surface-offset: #f2ece0;
-      --color-surface-navy: #13213a;
-      --color-surface-navy-2: #0e1a2f;
-      --color-divider: #e0d8cb;#chat-widget {
+      --color-bg: #F4F1EA;
+      --color-surface: #F4F1EA;
+      --color-surface-2: #ffffff;
+      --color-surface-offset: #F4F1EA;
+      --color-surface-navy: #14213B;
+      --color-surface-navy-2: #14213B;
+      --color-divider: #5E7488;
+    }
+#chat-widget {
   position: fixed;
   bottom: 90px;
   right: 24px;
@@ -39,19 +41,20 @@
 #chat-widget.open {
   display: flex;
 }
-      --color-border: #d8cfc0;
-      --color-text: #1a1611;
-      --color-text-muted: #6b6257;
-      --color-text-faint: #b0a898;
-      --color-text-inverse: #fdf9f2;
-      --color-text-navy: #13213a;
-      --color-gold: #b8924a;
-      --color-gold-hover: #9e7a38;
-      --color-gold-active: #7d5f28;
-      --color-gold-light: #f0e4cc;
-      --color-gold-border: rgba(184,146,74,0.35);
-      --color-navy: #13213a;
-      --color-navy-hover: #0e1a2f;
+    :root {
+      --color-border: #5E7488;
+      --color-text: #14213B;
+      --color-text-muted: #14213B;
+      --color-text-faint: #5E7488;
+      --color-text-inverse: #F4F1EA;
+      --color-text-navy: #14213B;
+      --color-gold: #5E7488;
+      --color-gold-hover: #5E7488;
+      --color-gold-active: #5E7488;
+      --color-gold-light: #F4F1EA;
+      --color-gold-border: #5E7488;
+      --color-navy: #14213B;
+      --color-navy-hover: #14213B;
       --radius-sm: 0.25rem;
       --radius-md: 0.5rem;
       --radius-lg: 0.75rem;
@@ -72,8 +75,8 @@
       --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem;
       --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem;
       --space-16: 4rem; --space-20: 5rem; --space-24: 6rem;
-      --font-display: 'Cormorant Garamond', Georgia, serif;
-      --font-body: 'Jost', 'Helvetica Neue', sans-serif;
+      --font-display: var(--et-head);
+      --font-body: var(--et-text);
       --content-narrow: 640px;
       --content-default: 920px;
       --content-wide: 1160px;
@@ -103,7 +106,7 @@
     a, button, [role="button"], input, textarea, select {
       transition: color var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition), opacity var(--transition);
     }
-    ::selection { background: rgba(184,146,74,0.2); color: var(--color-text); }
+    ::selection { background: rgba(94,116,136,0.2); color: var(--color-text); }
     :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; border-radius: var(--radius-sm); }
 
     .container { max-width: var(--content-default); margin-inline: auto; padding-inline: clamp(var(--space-6), 5vw, var(--space-12)); }
@@ -135,7 +138,7 @@
       color: var(--color-text-navy);
       text-decoration: none;
     }
-    .site-header__brand span { color: var(--color-gold); font-weight: 300; }
+    .site-header__brand span { color: var(--color-gold); font-weight: 400; }
     .site-header__tagline {
       font-size: var(--text-xs);
       letter-spacing: 0.2em;
@@ -156,8 +159,8 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse 70% 60% at 50% 0%, rgba(184,146,74,0.12) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 40% at 20% 100%, rgba(184,146,74,0.07) 0%, transparent 60%);
+        radial-gradient(ellipse 70% 60% at 50% 0%, rgba(94,116,136,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 20% 100%, rgba(94,116,136,0.07) 0%, transparent 60%);
       pointer-events: none;
     }
     .hero__label {
@@ -166,33 +169,33 @@
       font-weight: 400;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--color-gold);
+      color: var(--color-text-inverse);
       margin-bottom: var(--space-8);
     }
     .hero__heading {
       font-family: var(--font-display);
       font-size: var(--text-hero);
-      font-weight: 300;
+      font-weight: 400;
       color: var(--color-text-inverse);
       line-height: 1.1;
       letter-spacing: 0.01em;
       max-width: 900px;
       margin-inline: auto;
     }
-    .hero__heading em { font-style: italic; color: var(--color-gold); }
+    
     .hero__intro {
       margin-top: var(--space-10);
       max-width: 600px;
       margin-inline: auto;
-      color: rgba(253,249,242,0.72);
+      color: var(--color-text-inverse);
       font-size: var(--text-base);
-      font-weight: 300;
+      font-weight: 400;
       line-height: 1.8;
     }
     .hero__cta-wrap { margin-top: var(--space-12); }
     .btn-gold {
       display: inline-block;
-      background: var(--color-gold);
+      background: var(--et-red);
       color: #fff;
       font-family: var(--font-body);
       font-size: var(--text-sm);
@@ -205,12 +208,12 @@
       border: none;
       cursor: pointer;
     }
-    .btn-gold:hover { background: var(--color-gold-hover); }
-    .btn-gold:active { background: var(--color-gold-active); }
+    .btn-gold:hover { background: #b00321; }
+    .btn-gold:active { background: #b00321; }
     .btn-navy {
       display: inline-block;
-      background: var(--color-navy);
-      color: var(--color-text-inverse);
+      background: var(--et-red);
+      color: #fff;
       font-family: var(--font-body);
       font-size: var(--text-sm);
       font-weight: 500;
@@ -223,7 +226,7 @@
       cursor: pointer;
       width: 100%;
     }
-    .btn-navy:hover { background: var(--color-navy-hover); }
+    .btn-navy:hover { background: #b00321; }
 
     .section { padding-block: clamp(var(--space-16), 8vw, var(--space-24)); }
     .section--ivory { background: var(--color-surface); }
@@ -256,8 +259,8 @@
     .step-card__num {
       font-family: var(--font-display);
       font-size: clamp(2.8rem, 5vw, 4.5rem);
-      font-weight: 300;
-      color: var(--color-gold-light);
+      font-weight: 400;
+      color: var(--color-gold);
       line-height: 1;
       margin-bottom: var(--space-4);
     }
@@ -293,7 +296,7 @@
       align-items: flex-start;
       gap: var(--space-5);
       font-size: var(--text-base);
-      color: rgba(253,249,242,0.78);
+      color: var(--color-text-inverse);
       line-height: 1.75;
     }
     .knowing-list li::before {
@@ -430,7 +433,7 @@
     .form-group input::placeholder, .form-group textarea::placeholder { color: var(--color-text-faint); }
     .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
       border-color: var(--color-gold);
-      box-shadow: 0 0 0 3px rgba(184,146,74,0.12);
+      box-shadow: 0 0 0 3px rgba(94,116,136,0.12);
     }
     .form-group textarea { resize: vertical; min-height: 130px; }
     .form-submit-wrap { margin-top: var(--space-10); text-align: center; }
@@ -465,25 +468,24 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(184,146,74,0.08) 0%, transparent 70%);
+      background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(94,116,136,0.08) 0%, transparent 70%);
       pointer-events: none;
     }
     .closing__text {
       font-family: var(--font-display);
       font-size: var(--text-2xl);
-      font-weight: 300;
-      font-style: italic;
+      font-weight: 400;
       color: var(--color-text-inverse);
       max-width: 700px;
       margin-inline: auto;
       line-height: 1.3;
       letter-spacing: 0.01em;
     }
-    .closing__text em { font-style: normal; color: var(--color-gold); }
+    
 
     .site-footer {
       background: var(--color-surface-navy);
-      border-top: 1px solid rgba(184,146,74,0.18);
+      border-top: 1px solid rgba(94,116,136,0.18);
       padding-block: var(--space-8);
       text-align: center;
     }
@@ -491,7 +493,7 @@
       font-size: var(--text-xs);
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(253,249,242,0.45);
+      color: var(--color-text-inverse);
     }
 
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -533,7 +535,7 @@
   cursor: pointer;
   z-index: 1000;
   border: 2px solid var(--color-gold);
-  box-shadow: 0 0 12px rgba(184,146,74,0.4);
+  box-shadow: 0 0 12px rgba(94,116,136,0.4);
   background: none;
   display: flex;
   align-items: center;
@@ -541,7 +543,7 @@
 }
 
 #chat-launcher:hover {
-  box-shadow: 0 0 16px rgba(184,146,74,0.6);
+  box-shadow: 0 0 16px rgba(94,116,136,0.6);
 }
 
 #chat-launcher img {
@@ -675,7 +677,7 @@
 }
 
 #chat-send {
-  background: var(--color-gold);
+  background: var(--et-red);
   border: none;
   border-radius: 50%;
   width: 40px;
@@ -689,7 +691,7 @@
 }
 
 #chat-send:hover {
-  background: var(--color-gold-hover);
+  background: #b00321;
 }
 
 #chat-send svg {
@@ -697,6 +699,10 @@
   height: 18px;
   fill: #fff;
 }
+
+    .form-error { display: none; color: var(--color-navy); font-weight: 500; margin-top: 6px; }
+    .has-error .form-error { display: block; }
+    .has-error input { border-color: var(--color-navy) !important; }
 
     /* Upcoming Trips */
     .trips-grid { display: grid; gap: var(--space-6); margin-top: var(--space-10); max-width: 620px; margin-inline: auto; }
@@ -711,20 +717,18 @@
     .trip-card__planner { display: inline-block; margin-top: var(--space-6); font-size: var(--text-sm); color: var(--color-text-muted); text-decoration: none; border-bottom: 1px solid var(--color-gold-border); }
     .trip-card__planner:hover { color: var(--color-gold); }
   </style>
+<link rel="stylesheet" href="elite-tripps-brand.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="et-top"><div class="et-top__in">
+  <a href="./" aria-label="Elite Tripps home"><img src="elite-tripps-logo.png" alt="Elite Tripps" width="900" height="364"></a>
+  <nav aria-label="Main"><a href="./" aria-current="page">Home</a><a href="getaways">Getaways</a></nav>
+</div></header>
   <div class="hero-image">
   <img src="hero.JPG" alt="Sabrina on the water, Elite Tripps" />
 </div>
-
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-
-  <header class="site-header" role="banner">
-    <a href="#" class="site-header__brand" aria-label="Elite Tripps home">
-      Elite Tripps<span>®</span>
-    </a>
-    <p class="site-header__tagline">Personalized Travel Planning</p>
-  </header>
 
   <main id="main-content">
     <section class="hero" aria-labelledby="hero-heading">
@@ -732,7 +736,7 @@
         <p class="hero__label">Your journey begins here</p>
         <h1 class="hero__heading" id="hero-heading">
           Need help planning?<br>
-          <em>Start here.</em>
+          Start <em class="key">here</em>.
         </h1>
         <p class="hero__intro">
           You don't need to have everything figured out yet. That's exactly what I'm here for. Just share what you're thinking so far. A destination, a feeling, or a rough idea. I'll take it from there.
@@ -747,22 +751,23 @@
     <section class="section section--ivory" id="upcoming-trips" aria-labelledby="trips-heading">
       <div class="container">
         <p class="section-label reveal" style="text-align:center;">Upcoming Group Trips</p>
-        <h2 class="section__heading section__heading--center reveal" id="trips-heading">Trips you can join</h2>
+        <h2 class="section__heading section__heading--center reveal" id="trips-heading">Trips you can <em class="key">join</em></h2>
         <div class="gold-rule gold-rule--center reveal"></div>
         <div class="trips-grid">
           <article class="trip-card reveal">
-            <p class="trip-card__tag">Grown Folks Getaway</p>
-            <h3 class="trip-card__title">New Year's at Sea</h3>
-            <p class="trip-card__details">Virgin Voyages · Dec 26, 2027 to Jan 2, 2028 · Departs San Juan</p>
+            <p class="trip-card__tag">Now Booking</p>
+            <h3 class="trip-card__title">New Year’s at Sea 2028</h3>
+            <p class="trip-card__details">Virgin Voyages · December 26, 2027 to January 2, 2028 · Departing San Juan</p>
             <p class="trip-card__tagline">Cruise together. Vacation your way.</p>
-            <p class="trip-card__note">Flights are booked on your own.</p>
+            <p style="margin-top: var(--space-4); color: var(--color-text-muted);">Ring in 2028 at sea with the grown folks. Leave the planning to me.</p>
+            <p class="trip-card__note" style="color: var(--color-text-muted); font-size: var(--text-sm);">Flights are booked on your own.</p>
             <div class="trip-card__actions">
-              <a href="https://www.elitetripps.com/grown-folks-new-years-2028.html" class="btn-gold">Join the Interest List</a>
-              <span class="btn-disabled" aria-disabled="true">Booking Opens Oct 9</span>
+              <a href="https://elitetripps.com/grown-folks-new-years-2028-booking.html" class="btn-gold">Book Your Getaway</a>
             </div>
             <a href="https://www.elitetripps.com/the-getaway-planner.html" class="trip-card__planner">Plan your savings with the Getaway Planner</a>
           </article>
         </div>
+        <p style="text-align:center; margin-top: var(--space-8);"><a href="getaways" class="trip-card__planner" style="margin-top:0; font-size: var(--text-base);">See all Grown Folks Getaways</a></p>
       </div>
     </section>
 
@@ -776,7 +781,7 @@
     <section class="section section--warm" aria-labelledby="intro-heading">
       <div class="container--narrow">
         <p class="section-label reveal">Meet your travel advisor</p>
-        <h2 class="section__heading reveal" id="intro-heading">A warm welcome, and experience you can rely on</h2>
+        <h2 class="section__heading reveal" id="intro-heading">A warm <em class="key">welcome</em>, and experience you can rely on</h2>
         <div class="gold-rule reveal"></div>
         <div class="reveal">
           <p style="font-size: var(--text-lg); color: var(--color-text-navy); margin-bottom: var(--space-4);">Hi, I'm Sabrina, and I've been in the travel industry since 2007.</p>
@@ -789,7 +794,7 @@
     <section class="section section--ivory" aria-labelledby="how-heading">
       <div class="container">
         <p class="section-label reveal">The process</p>
-        <h2 class="section__heading reveal" id="how-heading">Three simple steps</h2>
+        <h2 class="section__heading reveal" id="how-heading">Three <em class="key">simple</em> steps</h2>
         <div class="gold-rule reveal"></div>
         <div class="steps-grid">
           <div class="step-card reveal reveal-delay-1">
@@ -816,8 +821,8 @@
 
     <section class="section section--navy" aria-labelledby="knowing-heading">
       <div class="container--narrow">
-        <p class="section-label reveal" style="color: var(--color-gold);">When you reach out</p>
-        <h2 class="section__heading reveal" id="knowing-heading" style="color: var(--color-text-inverse);">A few things worth knowing</h2>
+        <p class="section-label reveal" style="color: var(--color-text-inverse);">When you reach out</p>
+        <h2 class="section__heading reveal" id="knowing-heading" style="color: var(--color-text-inverse);">A few things worth <em class="key">knowing</em></h2>
         <div class="gold-rule reveal"></div>
         <ul class="knowing-list" role="list">
           <li class="reveal">Reaching out doesn't commit you to anything. It simply gets the conversation started.</li>
@@ -831,7 +836,7 @@
     <section class="section section--ivory" aria-labelledby="specialties-heading">
       <div class="container">
         <p class="section-label reveal" style="text-align:center;">What I do best</p>
-        <h2 class="section__heading section__heading--center reveal" id="specialties-heading">Experiences I specialize in</h2>
+        <h2 class="section__heading section__heading--center reveal" id="specialties-heading"><em class="key">Experiences</em> I specialize in</h2>
         <div class="gold-rule gold-rule--center reveal"></div>
         <div class="specialties-wrap">
           <div class="specialty-group reveal">
@@ -863,7 +868,7 @@
     <section class="section section--cream" aria-labelledby="testimonials-heading">
       <div class="container">
         <p class="section-label reveal" style="text-align:center;">Client reflections</p>
-        <h2 class="section__heading section__heading--center reveal" id="testimonials-heading">What my clients are saying</h2>
+        <h2 class="section__heading section__heading--center reveal" id="testimonials-heading">What my <em class="key">clients</em> are saying</h2>
         <div class="gold-rule gold-rule--center reveal"></div>
         <div class="testimonial-grid">
           <article class="testimonial-card reveal">
@@ -888,7 +893,7 @@
     <section class="section section--cream" id="inquiry-form" aria-labelledby="form-heading">
   <div class="container">
     <p class="section-label reveal" style="text-align:center;">Let's Get Started</p>
-    <h2 class="section__heading section__heading--center reveal" id="form-heading">Tell me about your trip</h2>
+    <h2 class="section__heading section__heading--center reveal" id="form-heading">Tell me about your <em class="key">trip</em></h2>
     <div class="gold-rule gold-rule--center reveal"></div>
     <div class="form-wrap">
       <div class="form-intro reveal">
@@ -899,15 +904,18 @@
         <div class="form-grid">
           <div class="form-group">
             <label for="first-name">First Name (as it appears on your valid travel document)</label>
-            <input type="text" id="first-name" name="first-name" placeholder="Your first name" autocomplete="given-name" required>
+            <input type="text" id="first-name" name="first-name" placeholder="Your first name" autocomplete="given-name" aria-describedby="err-first-name" required>
+            <p class="form-error" id="err-first-name">Please add your first name.</p>
           </div>
           <div class="form-group">
             <label for="last-name">Last Name (as it appears on your valid travel document)</label>
-            <input type="text" id="last-name" name="last-name" placeholder="Your last name" autocomplete="family-name" required>
+            <input type="text" id="last-name" name="last-name" placeholder="Your last name" autocomplete="family-name" aria-describedby="err-last-name" required>
+            <p class="form-error" id="err-last-name">Please add your last name.</p>
           </div>
           <div class="form-group form-group--full">
             <label for="email">Best Email</label>
-            <input type="email" id="email" name="email" placeholder="email@example.com" autocomplete="email" required>
+            <input type="email" id="email" name="email" placeholder="email@example.com" autocomplete="email" aria-describedby="err-email" required>
+            <p class="form-error" id="err-email">Please add a valid email.</p>
           </div>
            <!-- BIRTHDAY FIELD -->
               <div class="form-group form-group--full">
@@ -991,15 +999,6 @@
             <textarea id="notes" name="notes" placeholder="Anything else you want me to know. A vibe, a wish list, a special occasion. This is your space."></textarea>
           </div>
          </div>
-</section>
-
-<section class="section section--cream">
-  <div class="container">
-
-    <form id="inquiry" action="https://formspree.io/f/xreovegk" method="POST" novalidate class="reveal" aria-label="Travel inquiry form">
-
-      <!-- KEEP ALL YOUR EXISTING FORM FIELDS ABOVE THIS POINT -->
-
       <div class="form-submit-wrap">
         <button type="submit" class="btn-navy" aria-label="Submit travel inquiry">
           I'm ready. Let's get started.
@@ -1013,6 +1012,10 @@
           Thank you. Your message was received, and I'll be in touch within 48 hours.
         </p>
 
+        <p id="form-fail-message" class="form-submit-note" role="alert" style="display:none; color:var(--color-navy); font-weight:500;">
+          That didn't send. Please try again, or email me at the address below.
+        </p>
+
         <p class="form-contact-inline">
           Prefer to reach out directly?<br>
           You can email me at 
@@ -1021,14 +1024,21 @@
         </p>
       </div>
 
-    </form>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream">
+  <div class="container">
+
 
     <p class="section-label reveal" style="text-align:center; margin-top: var(--space-12);">
       How planning works
     </p>
 
     <h2 class="section__heading section__heading--center reveal" id="planning-heading">
-      Planning and Personalization
+      Planning and <em class="key">Personalization</em>
     </h2>
 
     <div class="gold-rule gold-rule--center reveal"></div>
@@ -1056,7 +1066,7 @@
 
   <div class="closing" role="contentinfo" aria-label="Closing message">
     <div class="container">
-      <p class="closing__text">I'll handle the details. You just <em>enjoy the trip.</em></p>
+      <p class="closing__text">I'll handle the details. You just enjoy the <em class="key">trip</em>.</p>
     </div>
   </div>
 
@@ -1085,17 +1095,44 @@
       const form = document.getElementById('inquiry');
       const success = document.getElementById('form-success-message');
       if (form && success) {
-form.addEventListener('submit', function(event) {
+        const fail = document.getElementById('form-fail-message');
+        const button = form.querySelector('button[type="submit"]');
+        const label = button.textContent;
+        let sending = false;
+        const check = function(field) {
+          const value = field.value.trim();
+          const good = value !== '' && (field.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value));
+          field.closest('.form-group').classList.toggle('has-error', !good);
+          field.setAttribute('aria-invalid', String(!good));
+          return good;
+        };
+        form.addEventListener('input', function(event) {
+          if (event.target.closest('.has-error')) check(event.target);
+        });
+        form.addEventListener('submit', function(event) {
           event.preventDefault();
+          if (sending) return;
+          const wrong = Array.from(form.querySelectorAll('[required]')).filter(function(f) { return !check(f); });
+          if (wrong.length) { wrong[0].focus(); return; }
+          sending = true;
+          button.disabled = true;
+          button.textContent = 'Sending...';
+          success.style.display = 'none';
+          fail.style.display = 'none';
           fetch(form.action, {
             method: 'POST',
             body: new FormData(form),
             headers: { 'Accept': 'application/json' }
           }).then(function(response) {
-            if (response.ok) {
-              success.style.display = 'block';
-              form.reset();
-            }
+            if (!response.ok) throw new Error('Not sent');
+            success.style.display = 'block';
+            form.reset();
+          }).catch(function() {
+            fail.style.display = 'block';
+          }).then(function() {
+            sending = false;
+            button.disabled = false;
+            button.textContent = label;
           });
         });
       }
